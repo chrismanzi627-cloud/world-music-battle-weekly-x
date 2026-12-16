@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORLD MUSIC BATTLE — Weekly Competition</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">W</span><span>WORLD MUSIC <b>BATTLE</b></span></a>
+  <nav><a href="#competition" data-en="This Week" data-rw="Iki Cyumweru">This Week</a><a href="#artists" data-en="Artists" data-rw="Abahanzi">Artists</a><a href="#winners" data-en="Winners" data-rw="Abatsinze">Winners</a></nav>
+  <div class="header-actions"><button id="langBtn" class="btn btn-ghost">RW</button><button id="accountBtn" class="btn btn-outline">LOGIN</button></div>
+</header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">THE WORLD'S WEEKLY MUSIC ARENA</p><h1>ONE WEEK.<br><span>ONE WINNER.</span></h1>
+<p data-en="All selected songs compete throughout the week. Cast your one vote, then join us on Sunday to discover the winner." data-rw="Indirimbo zose zatoranyijwe zirahatana mu cyumweru. Tora rimwe gusa, hanyuma ku Cyumweru umenye uwatsinze.">All selected songs compete throughout the week. Cast your one vote, then join us on Sunday to discover the winner.</p>
+<a class="btn btn-primary" href="#competition" data-en="VOTE THIS WEEK" data-rw="TORA IKI CYUMWERU">VOTE THIS WEEK</a></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-disc">♫</div><div class="hero-tag">WEEKLY<br>SHOWDOWN</div></div></section>
+
+<section id="competition" class="section"><div class="section-heading"><div><p class="eyebrow">MONDAY — SUNDAY</p><h2 data-en="This Week's Competition" data-rw="Irushanwa ry'iki Cyumweru">This Week's Competition</h2></div><span id="statusPill" class="live-pill"><i></i> WEEKLY VOTING</span></div>
+<div id="competitionMeta" class="competition-meta">Loading this week's competition…</div><div id="songsGrid" class="songs-grid"><p class="loading">Loading competing songs…</p></div>
+<p class="small-note" data-en="Important: Each registered account can vote for ONE song only during this weekly competition. Vote totals stay private until the competition closes." data-rw="Icyitonderwa: Konti imwe itora indirimbo IMWE gusa muri iri rushanwa. Amanota azaguma ari ibanga kugeza irushanwa rirangiye.">Important: Each registered account can vote for ONE song only during this weekly competition. Vote totals stay private until the competition closes.</p></section>
+
+<section id="artists" class="section soft-section"><div class="section-heading"><div><p class="eyebrow">FROM EVERY CORNER</p><h2 data-en="Artists Worldwide" data-rw="Abahanzi ku Isi">Artists Worldwide</h2></div></div><div id="artistsGrid" class="artists-grid"><p class="loading">Loading artists…</p></div></section>
+<section id="winners" class="section"><div class="section-heading"><div><p class="eyebrow">SUNDAY ANNOUNCEMENTS</p><h2 data-en="Weekly Winners" data-rw="Abatsinze buri Cyumweru">Weekly Winners</h2></div></div><div id="resultsList" class="results-list"><p class="loading">Loading winners…</p></div></section>
+<section class="youtube-strip"><div><p class="eyebrow">EVERY SUNDAY</p><h2 data-en="The winner goes live." data-rw="Uwatwaye intsinzi atangazwa LIVE.">The winner goes live.</h2><p data-en="Watch the weekly winner announcement on our YouTube channel." data-rw="Kurikirana itangazwa ry'uwatsinze buri cyumweru kuri YouTube.">Watch the weekly winner announcement on our YouTube channel.</p></div><a id="youtubeLink" class="btn btn-primary" href="https://www.youtube.com/" target="_blank" rel="noopener">YOUTUBE LIVE ↗</a></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">W</span> WORLD MUSIC <b>BATTLE</b></a><p>© <span id="year"></span> WORLD MUSIC BATTLE · One account, one vote, every week.</p></footer>
+
+<div id="authModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><p class="eyebrow">YOUR MUSIC VOICE</p><h2 id="authTitle">Welcome back</h2><div class="auth-tabs"><button id="loginTab" class="active">Login</button><button id="registerTab">Create account</button></div><form id="authForm"><label id="nameLabel" class="hidden">Name<input id="authName" autocomplete="name"></label><label>Email<input id="authEmail" type="email" required autocomplete="email"></label><label>Password<input id="authPassword" type="password" minlength="8" required autocomplete="current-password"></label><button class="btn btn-primary full" type="submit" id="authSubmit">Login</button><p id="authMessage" class="form-message"></p></form></div></div>
+
+<div id="adminModal" class="modal hidden"><div class="modal-card admin-card"><button class="modal-close" id="closeAdmin">×</button><p class="eyebrow">CONTROL ROOM</p><h2>Admin Dashboard</h2>
+<div class="admin-columns">
+<form id="artistForm"><h3>Add artist</h3><label>Artist name<input name="name" required></label><label>Country<input name="country"></label><label>Artist photo URL<input name="photoUrl" type="url"></label><button class="btn btn-outline full">Save artist</button></form>
+<form id="songForm"><h3>Add song</h3><label>Artist<select name="artistId" id="artistSelect" required></select></label><label>Song title<input name="title" required></label><label>Audio URL<input name="audioUrl" type="url" required></label><label>Cover URL<input name="coverUrl" type="url"></label><button class="btn btn-outline full">Save song</button></form>
+</div>
+<form id="competitionForm"><h3>Create weekly competition</h3><label>Competition title<input name="title" placeholder="Week 1 Music Battle" required></label><div class="admin-columns"><label>Start date and time<input name="startsAt" type="datetime-local" required></label><label>End date and time (Sunday)<input name="endsAt" type="datetime-local" required></label></div><p class="small-note">Select all songs that should compete this week. At least two songs are required.</p><div id="songCheckboxes" class="song-checkboxes">Add songs first.</div><button class="btn btn-primary full">Start weekly competition</button></form>
+<div id="adminCompetition"></div><p id="adminMessage" class="form-message"></p></div></div>
+<script src="/js/app.js"></script></body></html>
