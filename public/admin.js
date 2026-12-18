@@ -133,7 +133,7 @@ async function loadSongs() {
     title.textContent = song.title;
 
     const artist = document.createElement("td");
-    artist.textContent = song.artist;
+    artist.textContent = `${song.artist} (ID: ${song.artistId})`;
 
     const status = document.createElement("td");
 
@@ -344,4 +344,5 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     alert("Dashboard error: " + error.message);
   }
 })();
+
 

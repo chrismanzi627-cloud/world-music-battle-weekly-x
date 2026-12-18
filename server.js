@@ -556,6 +556,7 @@ app.get(
     const [songs] = await pool.execute(
       `SELECT
        s.id,
+       s.artist_id,
        s.title,
        s.audio_url,
        s.cover_url,
@@ -588,6 +589,7 @@ app.get(
 
         songs: songs.map(s => ({
           id: s.id,
+          artistId: s.artist_id,
           title: s.title,
           audioUrl: s.audio_url,
           coverUrl: s.cover_url,
@@ -843,6 +845,7 @@ app.get(
     const [rows] = await pool.execute(
       `SELECT
        s.id,
+       s.artist_id AS artistId,
        s.title,
        s.audio_url AS audioUrl,
        s.cover_url AS coverUrl,
@@ -1425,5 +1428,7 @@ async function start() {
 }
 
 start();
+
+
 
 
