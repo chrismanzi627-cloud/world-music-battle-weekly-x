@@ -840,26 +840,19 @@ app.get(
   '/api/admin/songs',
   requireAdmin,
   asyncRoute(async (req, res) => {
-
     const [rows] = await pool.execute(
       `SELECT
        s.id,
        s.title,
+       s.audio_url AS audioUrl,
+       s.cover_url AS coverUrl,
+       s.is_active,
        a.name AS artist
-
        FROM songs s
-
-       JOIN artists a
-       ON a.id = s.artist_id
-
-       WHERE s.is_active = 1
-
+       JOIN artists a ON a.id = s.artist_id
        ORDER BY s.title`
     );
-
-    res.json({
-      songs: rows
-    });
+    res.json({ songs: rows });
   })
 );
 
