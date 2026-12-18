@@ -1234,18 +1234,22 @@ app.post(
 // ==========================================
 
 app.use((err, req, res, next) => {
-
-  console.error(
-    'Request failed:',
-    err.code || err.message
-  );
+  console.error('========== SERVER ERROR ==========');
+  console.error('Time:', new Date().toISOString());
+  console.error('Method:', req.method);
+  console.error('URL:', req.originalUrl);
+  console.error('Error code:', err.code || 'N/A');
+  console.error('Error message:', err.message);
+  console.error('Stack:', err.stack);
+  console.error('==================================');
 
   if (res.headersSent) {
     return next(err);
   }
 
   res.status(500).json({
-    error: 'An unexpected server error occurred.'
+    error: 'An unexpected server error occurred.',
+    request: req.originalUrl
   });
 });
 
