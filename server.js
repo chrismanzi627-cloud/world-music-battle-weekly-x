@@ -67,12 +67,11 @@ const pool = mysql.createPool(dbConfig);
 // ==========================================
 
 const sessionStore = new MySQLStore({
-  ...dbConfig,
   createDatabaseTable: true,
   clearExpired: true,
   checkExpirationInterval: 15 * 60 * 1000,
   expiration: 24 * 60 * 60 * 1000
-});
+}, pool);
 
 sessionStore.on('error', (err) => {
   console.error(
