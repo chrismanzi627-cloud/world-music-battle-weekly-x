@@ -785,6 +785,33 @@ app.get(
 );
 
 // ==========================================
+// ==========================================
+// ADMIN DASHBOARD STATISTICS
+// ==========================================
+app.get(
+  '/api/admin/stats',
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const queries = await Promise.all([
+      pool.execute('SELECT COUNT(*) AS total FROM users'),
+      pool.execute('SELECT COUNT(*) AS total FROM artists'),
+      pool.execute('SELECT COUNT(*) AS total FROM songs'),
+      pool.execute('SELECT COUNT(*) AS total FROM weekly_competitions'),
+      pool.execute('SELECT COUNT(*) AS total FROM weekly_votes'),
+      pool.execute(
+        "SELECT COUNT(*) AS total FROM weekly_competitions WHERE status = 'active'"
+      )
+    ]);
+    res.json({
+      users: Number(queries[0][0][0].total),
+      artists: Number(queries[1][0][0].total),
+      songs: Number(queries[2][0][0].total),
+      competitions: Number(queries[3][0][0].total),
+      votes: Number(queries[4][0][0].total),
+      activeCompetitions: Number(queries[5][0][0].total)
+    });
+  })
+);
 // ADMIN - ARTISTS
 // ==========================================
 
