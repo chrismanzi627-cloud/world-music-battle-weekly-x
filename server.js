@@ -1,4 +1,4 @@
-
+﻿
 'use strict';
 
 require('dotenv').config();
@@ -819,20 +819,20 @@ app.get(
   '/api/admin/artists',
   requireAdmin,
   asyncRoute(async (req, res) => {
-
     const [rows] = await pool.execute(
-      `SELECT id, name
+      `SELECT
+        id,
+        name,
+        country,
+        photo_url
        FROM artists
        ORDER BY name`
     );
-
     res.json({
       artists: rows
     });
   })
-);
-
-// ==========================================
+);// ==========================================
 // ADMIN - SONGS
 // ==========================================
 
@@ -933,6 +933,96 @@ app.get(
 );
 
 // ==========================================
+// ==========================================
+// ADMIN - EDIT ARTIST
+// ==========================================
+app.put(
+  '/api/admin/artists/:id',
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    const name = String(req.body.name || '').trim();
+    const country = String(req.body.country || '').trim();
+    const photoUrl = String(req.body.photoUrl || '').trim();
+    if (
+      !Number.isInteger(id) ||
+      id < 1 ||
+      name.length < 2 ||
+      (photoUrl && !validHttpUrl(photoUrl))
+    ) {
+      return res.status(400).json({
+        error: 'Invalid artist information.'
+      });
+    }
+    const [result] = await pool.execute(
+      `UPDATE artists
+       SET name = ?,
+           country = ?,
+           photo_url = ?
+       WHERE id = ?`,
+      [name, country, photoUrl, id]
+    );
+    if (result.affectedRows === 0) {
+      const [rows] = await pool.execute(
+        'SELECT id FROM artists WHERE id = ?',
+        [id]
+      );
+      if (!rows.length) {
+        return res.status(404).json({
+          error: 'Artist not found.'
+        });
+      }
+    }
+    res.json({
+      ok: true,
+      message: 'Artist updated successfully.'
+    });
+  })
+);
+// ==========================================
+// ADMIN - ACTIVATE / DEACTIVATE SONG
+// ==========================================
+app.patch(
+  '/api/admin/songs/:id/status',
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    const active = req.body.active;
+    if (
+      !Number.isInteger(id) ||
+      id < 1 ||
+      typeof active !== 'boolean'
+    ) {
+      return res.status(400).json({
+        error: 'Invalid song status.'
+      });
+    }
+    const [result] = await pool.execute(
+      `UPDATE songs
+       SET is_active = ?
+       WHERE id = ?`,
+      [active ? 1 : 0, id]
+    );
+    if (result.affectedRows === 0) {
+      const [rows] = await pool.execute(
+        'SELECT id FROM songs WHERE id = ?',
+        [id]
+      );
+      if (!rows.length) {
+        return res.status(404).json({
+          error: 'Song not found.'
+        });
+      }
+    }
+    res.json({
+      ok: true,
+      active,
+      message: active
+        ? 'Song activated successfully.'
+        : 'Song deactivated successfully.'
+    });
+  })
+);
 // ADMIN - ADD ARTIST
 // ==========================================
 
@@ -1335,3 +1425,5 @@ async function start() {
 }
 
 start();
+
+

@@ -1,19 +1,28 @@
-
+﻿
 const API = "/api";
 
 async function request(url, options = {}) {
+  const { headers = {}, ...restOptions } = options;
   const response = await fetch(API + url, {
     credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    ...options
+    ...restOptions,
+    headers: {
+      "Content-Type": "application/json",
+      ...headers
+    }
   });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || "Request failed");
+  const raw = await response.text();
+  let data;
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch (error) {
+    throw new Error(
+      `Server returned HTML or invalid JSON. URL: ${API + url}. Status: ${response.status}`
+    );
   }
-
+  if (!response.ok) {
+    throw new Error(data.error || `Request failed: ${response.status}`);
+  }
   return data;
 }
 
@@ -157,7 +166,7 @@ async function loadSongs() {
       checkbox.value = song.id;
       checkbox.style.width = "auto";
 
-      label.append(checkbox, document.createTextNode(" " + song.title + " — " + song.artist));
+      label.append(checkbox, document.createTextNode(" " + song.title + " â€” " + song.artist));
       checkboxes.appendChild(label);
     }
   });
@@ -183,7 +192,7 @@ async function loadResults() {
 
     const winner = document.createElement("p");
     winner.textContent = result.winner_title
-      ? `Winner: ${result.winner_title} — ${result.winner_artist}`
+      ? `Winner: ${result.winner_title} â€” ${result.winner_artist}`
       : "Tie or no votes";
 
     const votes = document.createElement("p");
@@ -212,7 +221,7 @@ async function loadCompetition() {
 
   data.competition.songs.forEach(song => {
     const li = document.createElement("li");
-    li.textContent = `${song.title} — ${song.artist}: ${song.votes} votes`;
+    li.textContent = `${song.title} â€” ${song.artist}: ${song.votes} votes`;
     list.appendChild(li);
   });
 
@@ -335,3 +344,4 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     alert("Dashboard error: " + error.message);
   }
 })();
+
