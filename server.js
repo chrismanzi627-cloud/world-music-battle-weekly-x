@@ -1,4 +1,4 @@
-﻿
+
 'use strict';
 
 require('dotenv').config();
@@ -814,7 +814,45 @@ app.get(
     });
   })
 );
-// ADMIN - ARTISTS
+// ADMIN - USERS
+app.get(
+  '/api/admin/users',
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const [rows] = await pool.execute(
+      `SELECT id, name, email, role, created_at
+       FROM users
+       ORDER BY created_at DESC
+       LIMIT 200`
+    );
+    res.json({ users: rows });
+  })
+);
+// ADMIN - VOTING HISTORY
+app.get(
+  '/api/admin/voting-history',
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const [rows] = await pool.execute(
+      `SELECT
+        v.id,
+        u.name AS user_name,
+        u.email AS user_email,
+        s.title AS song_title,
+        a.name AS artist_name,
+        c.title AS competition_title,
+        v.created_at
+       FROM weekly_votes v
+       JOIN users u ON u.id = v.user_id
+       JOIN songs s ON s.id = v.song_id
+       JOIN artists a ON a.id = s.artist_id
+       JOIN weekly_competitions c ON c.id = v.competition_id
+       ORDER BY v.created_at DESC, v.id DESC
+       LIMIT 100`
+    );
+    res.json({ history: rows });
+  })
+);// ADMIN - ARTISTS
 // ==========================================
 
 app.get(

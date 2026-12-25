@@ -1,4 +1,4 @@
-﻿
+
 const API = "/api";
 
 async function request(url, options = {}) {
@@ -247,13 +247,63 @@ async function loadCompetition() {
   container.append(heading, list, close);
 }
 
-async function refreshAll() {
+async function loadUsers() {
+  const data = await request("/admin/users");
+  const table = document.getElementById("usersTable");
+  const message = document.getElementById("usersMessage");
+  table.replaceChildren();
+  if (!data.users.length) {
+    message.textContent = "No registered users found.";
+    return;
+  }
+  data.users.forEach(user => {
+    const tr = document.createElement("tr");
+    [user.id, user.name, user.email, user.role,
+      user.created_at ? new Date(user.created_at).toLocaleString() : "-"
+    ].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value == null ? "-" : String(value);
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+  message.textContent = "Showing up to 200 registered users.";
+}
+async function loadVotingHistory() {
+  const data = await request("/admin/voting-history");
+  const table = document.getElementById("votingHistoryTable");
+  const message = document.getElementById("votingMessage");
+  table.replaceChildren();
+  if (!data.history.length) {
+    message.textContent = "No voting history found.";
+    return;
+  }
+  data.history.forEach(vote => {
+    const tr = document.createElement("tr");
+    [
+      vote.user_name,
+      vote.user_email,
+      vote.song_title,
+      vote.artist_name,
+      vote.competition_title,
+      vote.created_at ? new Date(vote.created_at).toLocaleString() : "-"
+    ].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value == null ? "-" : String(value);
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+  message.textContent = "Showing the latest 100 votes.";
+}async function refreshAll() {
   await Promise.all([
     loadStats(),
     loadArtists(),
     loadSongs(),
     loadResults(),
-    loadCompetition()
+    loadCompetition(),
+    loadUsers(),
+    loadVotingHistory()
   ]);
 }
 

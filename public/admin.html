@@ -48,6 +48,8 @@
       <a href="#songs">Songs</a>
       <a href="#competitions">Competitions</a>
       <a href="#results">Winners</a>
+      <a href="#users">Manage Users</a>
+      <a href="#votingHistory">Voting History</a>
       <a href="/">View Website</a>
     </nav>
   </aside>
@@ -125,7 +127,30 @@
       <div id="adminCompetition"></div>
     </section>
 
-    <section id="results" class="panel">
+    <section id="users" class="panel">
+      <h2>Registered Users</h2>
+      <p id="usersMessage" class="message">Loading users...</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Registered</th></tr>
+          </thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="votingHistory" class="panel">
+      <h2>Voting History</h2>
+      <p id="votingMessage" class="message">Loading voting history...</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Voter</th><th>Email</th><th>Song</th><th>Artist</th><th>Competition</th><th>Date</th></tr>
+          </thead>
+          <tbody id="votingHistoryTable"></tbody>
+        </table>
+      </div>
+    </section>    <section id="results" class="panel">
       <h2>Competition Results</h2>
       <div id="resultsList">Loading results...</div>
     </section>
