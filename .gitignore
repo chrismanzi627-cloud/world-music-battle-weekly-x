@@ -10,3 +10,11 @@ npm-debug.log*
 !.env.example
 jimmy.env
 *.env
+# Private files and backups
+jimmy.env
+*.backup*
+*.bak
+*.zip
+server-backup.js
+tidb-ca.pem
+public/public/

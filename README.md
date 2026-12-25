@@ -3,12 +3,14 @@
 A bilingual (English/Kinyarwanda) weekly music contest. All selected songs compete during the same weekly competition. Each registered account may vote for **one song only per competition**. At the closing time, the server automatically closes voting and publishes the song with the most votes.
 
 ## Requirements
+
 - Windows 10/11
 - Node.js 18+ (LTS recommended)
 - MySQL Server 8+ and MySQL Workbench
 - Browser
 
 ## Install
+
 Extract the ZIP. Open PowerShell in the `world-music-battle-weekly` folder.
 
 ```powershell
@@ -19,6 +21,7 @@ Copy-Item .env.example .env
 Edit `.env`. Set a long unique `SESSION_SECRET`, your MySQL password if needed, and a strong admin email/password. `TIME_ZONE=Africa/Kigali` makes scheduled closing use Rwanda time.
 
 ## Database
+
 Open MySQL Workbench, open `database.sql`, and execute it.
 
 Alternatively, if the mysql command is in PATH:
@@ -38,6 +41,7 @@ Open `http://localhost:3000`.
 Use `npm start` for normal start.
 
 ## Admin setup
+
 The first server start creates the admin account using `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` if the email does not exist. Log in with those credentials and click ADMIN.
 
 1. Add artists.
@@ -49,6 +53,7 @@ The first server start creates the admin account using `ADMIN_EMAIL` and `ADMIN_
 7. Admin may also close early from the dashboard.
 
 ## Important behaviour
+
 - One vote per account per weekly competition is enforced by a MySQL UNIQUE constraint on `(competition_id, user_id)`, not just browser JavaScript.
 - Vote totals are not sent to public users while voting is open. Admin can see totals.
 - The competition closes automatically at its configured end time. To make that Sunday, set the end date/time to Sunday at your chosen Rwanda time (e.g. 23:59). The app must remain running for its scheduled checker to execute.
