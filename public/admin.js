@@ -107,6 +107,23 @@ async function loadArtists() {
     });
 
     action.appendChild(edit);
+    const deleteArtist = document.createElement("button");
+    deleteArtist.className = "action";
+    deleteArtist.textContent = "Delete";
+    deleteArtist.style.marginLeft = "8px";
+    deleteArtist.addEventListener("click", async () => {
+      if (!confirm(`Delete artist "${artist.name}"? This is only allowed when no songs are linked.`)) return;
+      try {
+        await request(`/admin/artists/${artist.id}`, {
+          method: "DELETE"
+        });
+        await refreshAll();
+        showMessage("artistMessage", "Artist deleted successfully.");
+      } catch (error) {
+        showMessage("artistMessage", error.message, true);
+      }
+    });
+    action.appendChild(deleteArtist);
     tr.append(name, country, action);
     table.appendChild(tr);
 
@@ -155,6 +172,23 @@ async function loadSongs() {
     });
 
     status.appendChild(button);
+    const deleteSong = document.createElement("button");
+    deleteSong.className = "action";
+    deleteSong.textContent = "Delete";
+    deleteSong.style.marginLeft = "8px";
+    deleteSong.addEventListener("click", async () => {
+      if (!confirm(`Delete song "${song.title}"? Songs with voting or competition history cannot be deleted.`)) return;
+      try {
+        await request(`/admin/songs/${song.id}`, {
+          method: "DELETE"
+        });
+        await refreshAll();
+        showMessage("songMessage", "Song deleted successfully.");
+      } catch (error) {
+        showMessage("songMessage", error.message, true);
+      }
+    });
+    status.appendChild(deleteSong);
     tr.append(title, artist, status);
     table.appendChild(tr);
 

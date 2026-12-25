@@ -1064,6 +1064,35 @@ app.patch(
     });
   })
 );
+// ADMIN - DELETE ARTIST
+app.delete(
+  '/api/admin/artists/:id',
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+      return res.status(400).json({ error: 'Invalid artist ID.' });
+    }
+    const [artists] = await pool.execute(
+      'SELECT id FROM artists WHERE id = ?',
+      [id]
+    );
+    if (!artists.length) {
+      return res.status(404).json({ error: 'Artist not found.' });
+    }
+    const [songs] = await pool.execute(
+      'SELECT COUNT(*) AS total FROM songs WHERE artist_id = ?',
+      [id]
+    );
+    if (Number(songs[0].total) > 0) {
+      return res.status(409).json({
+        error: 'This artist cannot be deleted because songs are linked to this artist. Remove or reassign the songs first.'
+      });
+    }
+    await pool.execute('DELETE FROM artists WHERE id = ?', [id]);
+    res.json({ ok: true, message: 'Artist deleted successfully.' });
+  })
+);
 // ADMIN - ADD ARTIST
 // ==========================================
 
@@ -1108,6 +1137,47 @@ app.post(
 );
 
 // ==========================================
+// ADMIN - DELETE SONG
+app.delete(
+  '/api/admin/songs/:id',
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+      return res.status(400).json({ error: 'Invalid song ID.' });
+    }
+    const [songs] = await pool.execute(
+      'SELECT id FROM songs WHERE id = ?',
+      [id]
+    );
+    if (!songs.length) {
+      return res.status(404).json({ error: 'Song not found.' });
+    }
+    const [competitionSongs] = await pool.execute(
+      'SELECT COUNT(*) AS total FROM weekly_competition_songs WHERE song_id = ?',
+      [id]
+    );
+    const [votes] = await pool.execute(
+      'SELECT COUNT(*) AS total FROM weekly_votes WHERE song_id = ?',
+      [id]
+    );
+    const [winners] = await pool.execute(
+      'SELECT COUNT(*) AS total FROM weekly_competitions WHERE winner_song_id = ?',
+      [id]
+    );
+    if (
+      Number(competitionSongs[0].total) > 0 ||
+      Number(votes[0].total) > 0 ||
+      Number(winners[0].total) > 0
+    ) {
+      return res.status(409).json({
+        error: 'This song cannot be deleted because it has competition or voting history. You can deactivate it instead.'
+      });
+    }
+    await pool.execute('DELETE FROM songs WHERE id = ?', [id]);
+    res.json({ ok: true, message: 'Song deleted successfully.' });
+  })
+);
 // ADMIN - ADD SONG
 // ==========================================
 
